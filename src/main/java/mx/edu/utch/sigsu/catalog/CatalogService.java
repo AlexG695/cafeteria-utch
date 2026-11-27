@@ -37,7 +37,10 @@ public class CatalogService {
                 .name(category.getName())
                 .description(category.getDescription())
                 .active(category.getActive())
+                .price(category.getPrice())
+                .areaId(category.getResponsibleArea() != null ? category.getResponsibleArea().getId() : null)
                 .responsibleAreaName(category.getResponsibleArea() != null ? category.getResponsibleArea().getName() : null)
+                .imageUrl(category.getImageUrl())
                 .build();
     }
 }

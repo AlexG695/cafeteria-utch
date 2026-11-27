@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -14,5 +16,8 @@ public class ServiceCategoryResponseDTO {
     private String name;
     private String description;
     private Boolean active;
+    private BigDecimal price;
+    private Long areaId;
     private String responsibleAreaName;
+    private String imageUrl;
 }

@@ -294,3 +294,68 @@ curl -X GET http://localhost:8080/api/requests/1/history \
 curl -X GET http://localhost:8080/api/requests/area/1 \
   -H "Authorization: Bearer <TOKEN_AREA_MANAGER>"
 ```
+
+---
+
+## 7. Endpoints Adicionales
+
+- **Mis solicitudes (Estudiante `ROLE_STUDENT`):**
+  - `GET /api/requests/my` — Lista las solicitudes creadas por el estudiante autenticado.
+- **Administración (`ROLE_ADMIN`):**
+  - `GET /api/admin/areas` — Lista todas las áreas registradas.
+  - `POST /api/admin/areas` — Crea una nueva área (`name`, `description`).
+  - `GET /api/admin/categories` — Lista todas las categorías de servicio (activas e inactivas).
+  - `POST /api/admin/categories` — Crea una nueva categoría (`name`, `description`, `areaId`, `active`).
+
+---
+
+## 8. Frontend PWA (Angular + Material Design 3)
+
+Ubicado en `frontend/`, conectado al backend mediante `proxy.conf.json` (`/api` → `http://localhost:8080`):
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+La PWA se abrirá en `http://localhost:4200`. Para generar el build de producción con Service Worker (`ngsw-worker.js`):
+
+```bash
+cd frontend
+npm run build
+```
+
+---
+
+## 9. Arranque Conjunto con `Makefile`
+
+Para levantar **PostgreSQL (`:5432`)**, **Backend Spring Boot (`:8080`)** y **Frontend Angular PWA (`:4200`)** con un solo comando desde la raíz:
+
+```bash
+make up
+```
+
+Para detener los servicios y bajar el contenedor de base de datos:
+
+```bash
+make down
+```
+
+Otros comandos útiles: `make help`, `make db`, `make back`, `make front`, `make status`, `make test`.
+
+---
+
+## 10. Despliegue en la Nube (Render - 1 clic con Blueprint)
+
+El proyecto incluye `Dockerfile`, `docker-entrypoint.sh` y `render.yaml` para empaquetar **Frontend PWA + Backend Spring Boot** en un solo contenedor Docker conectado a **PostgreSQL** administrado.
+
+### Pasos para publicar en Render:
+1. Sube tus cambios a tu repositorio de GitHub (`git add . && git commit -m "chore: deploy setup" && git push`).
+2. Entra a [Render Dashboard](https://dashboard.render.com/), haz clic en **New + → Blueprint** y selecciona tu repositorio (`cafeteria-utch`).
+3. Haz clic en **Apply**. Render creará automáticamente la base de datos PostgreSQL (`cafeteria-utch-db`) y el servicio web (`cafeteria-utch`), generando un link HTTPS público (por ejemplo `https://cafeteria-utch.onrender.com`).
+
+> **Notas sobre el plan gratuito (Free Tier):**
+> - El servicio web entra en reposo tras 15 minutos sin tráfico; la primera petición después del reposo puede tardar ~30–60 segundos en despertar.
+> - La base de datos PostgreSQL gratuita de Render expira a los 30 días.
+> - El mismo `Dockerfile` y `docker-entrypoint.sh` también funcionan sin cambios en **Railway**, **Fly.io** o cualquier servidor con Docker (`DATABASE_URL` o variables `PG*`).

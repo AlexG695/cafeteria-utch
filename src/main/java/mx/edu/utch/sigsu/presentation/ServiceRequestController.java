@@ -52,22 +52,40 @@ public class ServiceRequestController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/my")
+    @PreAuthorize("hasRole('STUDENT')")
+    public ResponseEntity<List<ServiceRequestResponseDTO>> getMyRequests(
+            @AuthenticationPrincipal UserPrincipal principal
+    ) {
+        List<ServiceRequestResponseDTO> requests = serviceRequestService.getRequestsByStudent(principal.getId());
+        return ResponseEntity.ok(requests);
+    }
+
     @GetMapping("/{id}/history")
-    public ResponseEntity<List<RequestHistoryResponseDTO>> getRequestHistory(@PathVariable Long id) {
-        List<RequestHistoryResponseDTO> history = traceabilityService.getHistoryByRequestId(id);
+    public ResponseEntity<List<RequestHistoryResponseDTO>> getRequestHistory(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal
+    ) {
+        List<RequestHistoryResponseDTO> history = traceabilityService.getHistoryByRequestId(id, principal.getId());
         return ResponseEntity.ok(history);
     }
 
     @GetMapping("/area/{areaId}")
     @PreAuthorize("hasAnyRole('AREA_MANAGER', 'ADMIN')")
-    public ResponseEntity<List<ServiceRequestResponseDTO>> getRequestsByArea(@PathVariable Long areaId) {
-        List<ServiceRequestResponseDTO> requests = serviceRequestService.getRequestsByArea(areaId);
+    public ResponseEntity<List<ServiceRequestResponseDTO>> getRequestsByArea(
+            @PathVariable Long areaId,
+            @AuthenticationPrincipal UserPrincipal principal
+    ) {
+        List<ServiceRequestResponseDTO> requests = serviceRequestService.getRequestsByArea(areaId, principal.getId());
         return ResponseEntity.ok(requests);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ServiceRequestResponseDTO> getRequestById(@PathVariable Long id) {
-        ServiceRequestResponseDTO request = serviceRequestService.getRequestById(id);
+    public ResponseEntity<ServiceRequestResponseDTO> getRequestById(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal
+    ) {
+        ServiceRequestResponseDTO request = serviceRequestService.getRequestById(id, principal.getId());
         return ResponseEntity.ok(request);
     }
 }

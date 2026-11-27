@@ -7,7 +7,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import mx.edu.utch.sigsu.domain.RequestStatus;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -20,7 +22,12 @@ public class ServiceRequestResponseDTO {
     private String studentIdNumber;
     private String categoryName;
     private String assignedArea;
+    private String description;
     private RequestStatus status;
+    private BigDecimal totalAmount;
+    private BigDecimal paymentAmount;
+    private BigDecimal changeAmount;
+    private List<OrderItemResponseDTO> items;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt;

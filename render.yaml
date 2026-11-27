@@ -1,0 +1,41 @@
+databases:
+  - name: cafeteria-utch-db
+    databaseName: sigsu_db
+    user: sigsu
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: cafeteria-utch
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: PGHOST
+        fromDatabase:
+          name: cafeteria-utch-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: cafeteria-utch-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: cafeteria-utch-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: cafeteria-utch-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: cafeteria-utch-db
+          property: password
+      - key: SIGSU_JWT_SECRET
+        generateValue: true
+      - key: SIGSU_MAIL_SIMULATION_MODE
+        value: "true"
+      - key: SPRING_JPA_SHOW_SQL
+        value: "false"

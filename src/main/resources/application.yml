@@ -1,20 +1,20 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
     name: sigsu-backend
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/sigsu_db
-    username: postgres
-    password: postgres
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${PGHOST:localhost}:${PGPORT:5432}/${PGDATABASE:sigsu_db}}
+    username: ${SPRING_DATASOURCE_USERNAME:${PGUSER:postgres}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${PGPASSWORD:postgres}}
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: ${SPRING_JPA_SHOW_SQL:true}
     properties:
       hibernate:
         format_sql: true
@@ -34,7 +34,7 @@ spring:
 sigsu:
   jwt:
     # 256-bit secret key for HMAC-SHA256
-    secret: "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970"
-    expiration-ms: 86400000 # 24 hours
+    secret: "${SIGSU_JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}"
+    expiration-ms: ${SIGSU_JWT_EXPIRATION_MS:86400000} # 24 hours
   mail:
-    simulation-mode: true # Simulation/mock mode active by default for SMTP resilience
+    simulation-mode: ${SIGSU_MAIL_SIMULATION_MODE:true} # Simulation/mock mode active by default for SMTP resilience

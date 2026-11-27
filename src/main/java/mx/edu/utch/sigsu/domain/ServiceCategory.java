@@ -15,6 +15,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "service_categories")
 @Getter
@@ -36,6 +38,13 @@ public class ServiceCategory {
     @Column(nullable = false)
     @Builder.Default
     private Boolean active = true;
+
+    @Column(nullable = false, precision = 10, scale = 2, columnDefinition = "NUMERIC(10,2) NOT NULL DEFAULT 0.00")
+    @Builder.Default
+    private BigDecimal price = BigDecimal.ZERO;
+
+    @Column(name = "image_url", columnDefinition = "TEXT")
+    private String imageUrl;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "area_id", nullable = false)
